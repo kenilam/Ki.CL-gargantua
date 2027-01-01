@@ -96,15 +96,9 @@ const toAngle = (degrees: number) => {
 
 /**
  * What has happened by now. The scroll says how far into the story to be, and this plays toward it, forward or back.
- * `still` is for a visitor who asked for less motion, and `settled` starts at the end, beside the planet.
+ * `still` is for a visitor who asked for less motion.
  */
-const createTimeline = ({
-  settled,
-  still,
-}: {
-  settled: boolean;
-  still: boolean;
-}) => {
+const createTimeline = ({ still }: { still: boolean }) => {
   let started = false;
   let reached = 0;
   let pace = 0;
@@ -187,22 +181,20 @@ const createTimeline = ({
       const from = reached;
       const faded = presence;
       /* A page opened partway down starts there, if the hole has formed by then. */
-      const jumps = settled || (!started && target > orbit.MERGER + GROW.to);
+      const jumps = !started && target > orbit.MERGER + GROW.to;
 
-      if (still && !settled) {
+      if (still) {
         reached = fade(target, delta);
       } else if (jumps) {
-        reached = settled ? SETTLED : target;
+        reached = target;
       } else {
         reached = play(target, delta);
       }
 
-      const begins =
-        still && !settled ? !faded && presence > 0 : jumps && !started;
+      const begins = still ? !faded && presence > 0 : jumps;
       const story = begins || still ? 0 : reached - from;
 
       started = true;
-      presence = settled ? 1 : presence;
       rewinding = story ? story < 0 : rewinding;
       clock += delta;
       recent = [
@@ -253,7 +245,7 @@ const createTimeline = ({
         /** How long the gas moves for: no less than the time that passes, and as long as the story does when it's catching up. */
         delta: Math.max(delta, Math.abs(story)) * rate,
         drawn: view.drawn,
-        chapter: tell({ at: settled ? -1 : reached, delta, ready, still }),
+        chapter: tell({ at: reached, delta, ready, still }),
         facing: [Math.cos(view.facing), Math.sin(view.facing)],
         formed,
         grown,
@@ -265,6 +257,7 @@ const createTimeline = ({
           y: toPlace('y', press),
         },
         holes,
+        lean: [lean.x, lean.y],
         /** Letters that came loose later than this are solid. Going back, it waits for their grains. */
         landed: Math.max(
           ...recent.map((moment) => {

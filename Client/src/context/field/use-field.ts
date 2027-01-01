@@ -17,9 +17,6 @@ import { toTarget } from './to-target';
 const MOST = 900_000;
 const MOST_RATIO = 2;
 
-/** A preview is a backdrop among others, so it's drawn with fewer. */
-const PREVIEW_RATIO = 1;
-
 /** Grains to a canvas pixel, so a small page isn't filled in. */
 const DENSITY = 0.3;
 
@@ -49,7 +46,7 @@ type Field = {
  * grains could settle on it. `chapter` is the one whose words it needs next.
  */
 const useField = ({ canvas, height, onLoose, width }: Props) => {
-  const { settled, still, track } = useFieldContext();
+  const { preview, still, track } = useFieldContext();
   const field = useRef<Field | null>(null);
   const [chapter, setChapter] = useState(NONE);
   const latest = useRef({ onLoose, still });
@@ -58,7 +55,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
 
   /* The page that shows the preview may keep the mouse from it, so a preview follows it anywhere in the window. */
   const pointer = usePointer(
-    settled ? window : (canvas?.parentElement ?? null)
+    preview ? window : (canvas?.parentElement ?? null)
   );
 
   useEffect(() => {
@@ -69,7 +66,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
     }
 
     const reduced = window.matchMedia(REDUCED_MOTION).matches;
-    const timeline = createTimeline({ settled, still: reduced });
+    const timeline = createTimeline({ still: reduced });
     const pace = createPace(MOST);
     let frame = 0;
     let last = performance.now();
@@ -94,7 +91,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
 
       last = now;
 
-      const holds = drawn && settled && (reduced || latest.current.still);
+      const holds = drawn && preview && (reduced || latest.current.still);
 
       if (!ready || !shown || !size.width || holds) {
         return;
@@ -118,7 +115,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
           target,
         });
 
-        if ((reduced || settled) && moment.held < 0 && !resting) {
+        if (reduced && moment.held < 0 && !resting) {
           place = 1;
         }
 
@@ -131,6 +128,8 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
 
         const scene = {
           ...moment,
+          /* On the page itself the words hold still, so what's behind them does too. */
+          lean: preview ? moment.lean : [0, 0],
           clock,
           count,
           thinned: full / count,
@@ -168,10 +167,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
         drawn = false;
         renderer.resize({
           ...next,
-          ratio: Math.min(
-            window.devicePixelRatio,
-            settled ? PREVIEW_RATIO : MOST_RATIO
-          ),
+          ratio: Math.min(window.devicePixelRatio, MOST_RATIO),
         });
       },
       write: (write, next = NONE) => {
@@ -201,7 +197,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
       watching.disconnect();
       window.cancelAnimationFrame(frame);
     };
-  }, [canvas, pointer, settled, track]);
+  }, [canvas, pointer, preview, track]);
 
   useEffect(() => {
     if (width && height) {

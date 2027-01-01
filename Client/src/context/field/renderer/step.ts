@@ -18,6 +18,8 @@ uniform float uHeld;
 uniform float uPlace;
 /* Whether the story runs backward. */
 uniform float uRewinding;
+/* Where the mouse has the sheet of dust turned to, from -1 to 1 each way. */
+uniform vec2 uLean;
 /* How far each hole went this frame. */
 uniform vec2 uFirst;
 uniform vec2 uSecond;
@@ -31,6 +33,7 @@ out vec4 vMotion;
 vec2 dustAt(vec2 seat, float time, float loose) {
   /* Past the page by more than the waves carry it, so no edge of the dust shows. */
   vec2 at = seat * (uSize + 600.0) - 300.0;
+  float height = 0.0;
   for (int i = 0; i < 6; i++) {
     float n = float(i);
     float angle = n * 2.4 + 0.6;
@@ -41,8 +44,12 @@ vec2 dustAt(vec2 seat, float time, float loose) {
     /* Across the wave it slides, which bends the next one; along it, it gathers. */
     vec2 moved = vec2(0.55 * sin(q.x + pace) + 0.5 * sin(q.y * 1.3 - pace), 1.15 * sin(q.x * 0.8 + pace * 0.7 + 2.0));
     at += facing * moved * wave / (2.0 * PI) * (0.7 + 0.6 * loose);
+    height += sin(q.x + pace) * wave / (2.0 * PI);
   }
-  return at;
+  /* The sheet has hills where the waves are, and turns a little: what's nearer grows and slides further. */
+  vec2 from = at - uSize * 0.5;
+  vec2 turned = uLean * 0.22;
+  return at - turned * height + from * dot(from, turned) / (uSize.x + uSize.y);
 }
 
 /* Sets where the last stable orbit is, at three times this from the hole (after Paczynski and Wiita 1980). */

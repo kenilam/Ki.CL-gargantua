@@ -492,6 +492,7 @@ const createRenderer = (canvas: HTMLCanvasElement, most: number) => {
       step.set({
         ...toSky(scene),
         uDelta: scene.delta,
+        uLean: scene.lean,
         uRewinding: scene.rewinding ? 1 : 0,
         uHeld: scene.held,
         uPlace: scene.place,
