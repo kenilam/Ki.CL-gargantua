@@ -32,7 +32,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 ## Client
 
 - `Client/src/client`, exposed as `./client`: `Gargantua`, one page with routes relative to wherever the host places it. The back link is what the nearest parent route's `handle.back` returns, the way React Router builds breadcrumbs.
-- `Client/src/preview`, exposed as `./preview`: `Preview`, the end of the story (the planet under the hole) for the pages that list the experiment. With `motion` both go on turning and the mouse turns the view; without, it's a still picture. Ki.CL loads both by these names.
+- `Client/src/preview`, exposed as `./preview`: `Preview`, the start of the story (the drifting dust) without its words, for the pages that list the experiment. With `motion` the dust goes on drifting and turns a little with the mouse; without, it's a still picture. Ki.CL loads both by these names.
 - `Client/src/context/field` is what both share, the grains, the scroll and the mouse. `README.md` says how it works.
 - Words: `Client/src/locales/en-US/gargantua.json`, sent to Ki.CL-i18n by the `Words` step before each deploy, and by `make words`. `experiment`, `description` and `summary` are read by Ki.CL for its cards, link previews and the page it writes for a reader that can't run the script, so those three are part of this unit's public contract, like its exposed modules.
 

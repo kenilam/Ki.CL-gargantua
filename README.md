@@ -26,7 +26,7 @@ make test          # the orbit, the light paths and the grain count
 - **`Client/src/context/field/pace.ts`.** The grain count. It's measured while the page is at rest and only goes down when fewer grains make the frames faster.
 - **The scroll.** The page is a tall section whose picture stays in view (`client/home/banner/track`). The top and the seven chapters are the same way apart, and the page always comes to rest on one of them, by [scroll snapping](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap) alone. They're half a screen apart and not a whole one, because a scroll that doesn't get half way goes back. Snapping is off from the last chapter on, since it would pull a light scroll back from the article, and Safari throws an article taller than the window back to the last chapter. The story plays to the chapter by itself, at 2.5 of its seconds in one, and faster over a longer way or back (`CATCH_UP` in `timeline.ts`). When it gets there it waits, while the gas and the planet keep turning. Scrolling back runs the holes backward along the same path. The gas isn't run backward: it keeps moving as it does, and each grain leaves for its place on the page about when it had come. Keys scroll the page as on any other.
 - **`Client/src/client/home/article`.** How it was made, under the story, with a chevron to it on the first screen. Its code samples are shortened from the real code (`snippets.ts`).
-- **`Client/src/preview`.** The end of the story without its words, for the pages that list the experiment. A still one is drawn once.
+- **`Client/src/preview`.** The start of the story, the drifting dust, without its words, for the pages that list the experiment. A still one is drawn once.
 
 ## What isn't physics
 

@@ -7,8 +7,8 @@ import React, {
 } from 'react';
 
 type Props = {
-  /** Starts at the end of the story and stays there, for a preview. */
-  settled?: boolean;
+  /** The start of the story without its words, for a page that lists the experiment. */
+  preview?: boolean;
   /** Holds the picture it has, or the first one it draws. */
   still?: boolean;
 };
@@ -22,13 +22,13 @@ const Context = createContext<ContextValue | null>(null);
 
 const FieldProvider: React.FunctionComponent<PropsWithChildren<Props>> = ({
   children,
-  settled = false,
+  preview = false,
   still = false,
 }) => {
   const track = useRef<HTMLElement>(null);
 
   return (
-    <Context.Provider value={{ settled, still, track }}>
+    <Context.Provider value={{ preview, still, track }}>
       {children}
     </Context.Provider>
   );

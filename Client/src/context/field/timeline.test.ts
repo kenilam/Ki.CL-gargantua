@@ -11,7 +11,7 @@ const LASTS = RESTS.at(-1)!;
 const SIZE = { height: 800, width: 1200 };
 
 const toPlayer = () => {
-  const timeline = createTimeline({ settled: false, still: false });
+  const timeline = createTimeline({ still: false });
 
   return (target: number, seconds: number, pointer = { x: 0, y: 0 }) => {
     return Array.from({ length: Math.round(seconds / FRAME) }, () => {

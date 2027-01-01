@@ -7,18 +7,19 @@ import classNames from 'classnames';
 import { Field, FieldProvider } from 'gargantua/context';
 
 /**
- * The end of the story, on its own dark background: the planet under the hole. With `motion`, both go on turning and
- * the mouse turns the view. Without, the picture holds still, and it goes on from there when `motion` comes back.
+ * The start of the story without its words, on its own dark background: dust that drifts in waves. With `motion`, it
+ * goes on drifting and turns a little with the mouse. Without, the picture holds still, and it goes on from there when
+ * `motion` comes back.
  */
 const Preview: React.FunctionComponent<{ motion?: boolean }> = ({
   motion = false,
 }) => {
   return (
-    <FieldProvider settled still={!motion}>
+    <FieldProvider preview still={!motion}>
       <div
         className={classNames(
           'kicl--theme--dark',
-          'kicl-background-color-body',
+          'kicl-background-color-grey-950',
           'kicl-inset-0',
           'kicl-position-absolute'
         )}
