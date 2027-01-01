@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Ki.CL-gargantua is the Gargantua experiment: the `gargantua` remote that Ki.CL places on the site, and the small service that serves it. It has no API. Nothing here knows where it sits: the service answers at its own root (`/client`), and Ki.CL strips its own prefix before forwarding. The rules in `Ki.CL/CLAUDE.md` apply here too. The experiment's own design is in `README.md`, and its decisions are D454 to D470 in `.rederive/map.md` at the root of the workspace.
+Ki.CL-gargantua is the Gargantua experiment: the `gargantua` remote that Ki.CL places on the site, and the small service that serves it. It has no API. Nothing here knows where it sits: the service answers at its own root (`/client`), and Ki.CL strips its own prefix before forwarding. The rules in `Ki.CL/CLAUDE.md` apply here too. The experiment's own design is in `README.md`, and its decisions are D454 to D471 in `.rederive/map.md` at the root of the workspace.
 
 ## Commands
 

@@ -3,7 +3,6 @@ import React, { Suspense, type PropsWithChildren } from 'react';
 // Context
 import { CHAPTERS } from './chapters';
 import { FieldProvider, useFieldContext } from './context';
-import { toShare } from './to-target';
 import { useChapter } from './use-chapter';
 
 const VERSIONS = {
@@ -46,9 +45,9 @@ const Field: React.FunctionComponent<Props> = ({ children, chapters }) => {
   );
 };
 
-/** Where along the scroll each chapter rests, as a share of it. */
-const STOPS = CHAPTERS.map(({ id, rests }) => {
-  return { id, share: toShare(rests) };
+/** Each chapter, in the order the scroll stops for them. */
+const STOPS = CHAPTERS.map(({ id }) => {
+  return id;
 });
 
 export { Field, FieldProvider, STOPS, useChapter, useFieldContext };

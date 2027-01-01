@@ -40,7 +40,7 @@ const Banner: React.FunctionComponent = () => {
             )}
           >
             <Field
-              chapters={STOPS.map(({ id }) => {
+              chapters={STOPS.map((id) => {
                 return (
                   <Chapter
                     description={t(`${id}_description`)}
