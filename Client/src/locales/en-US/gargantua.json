@@ -1,0 +1,57 @@
+{
+  "article": {
+    "intro": {
+      "holiday": "This is a passion piece I made over the holidays. I’ve always been fascinated by space, ever since I was a child, and Miller’s Planet from [Interstellar](https://en.wikipedia.org/wiki/Interstellar_(film)) is such a world of wonder for me: an ocean under a black hole, where an hour lasts as long as seven years on Earth.",
+      "explore": "It was also a way to explore two things in WebGL: effects on real HTML, and words that turn into particles and back.",
+      "credit": "The idea of words that break up and circle a black hole comes from [Sarthak Pany’s portfolio](https://sarthakpany.vercel.app/)."
+    },
+    "html": {
+      "title": "Real HTML in a canvas",
+      "canvas": "The titles over the scene are ordinary headings and paragraphs, placed inside the `<canvas>`. The browser lays them out as it would anywhere else. Then [HTML-in-Canvas](https://github.com/WICG/html-in-canvas), a proposed web standard, gives WebGL a picture of them, and the shaders can take that picture apart.",
+      "reader": "The elements stay on the page the whole time, so a screen reader can still read the words while they’re in pieces. If a browser doesn’t have HTML-in-Canvas, the page draws the text onto the canvas itself."
+    },
+    "particles": {
+      "title": "From words to particles",
+      "grains": "Each letter is made of particles that start where the letter is and take its color. There can be up to 900,000 particles on the page, and two in five belong to the words. The rest are dust. A small screen gets fewer, and so does a device that can’t keep up.",
+      "fall": "The particles stay on the graphics card. For each frame, a shader works out how gravity pulls on every one of them and moves it, and [transform feedback](https://developer.mozilla.org/en-US/docs/Web/API/WebGLTransformFeedback) keeps the result for the next frame. So the words aren’t following a path I drew. They fall toward the stars and end up circling them.",
+      "scroll": "Scrolling sets how far into the story you are. When you scroll back, the stars run the same path in reverse, and every particle flies back to its letter.",
+      "motes": "The stars, the explosion and the galaxy are particles too, but simpler ones. Nothing about them is stored: each one’s place is worked out from its number and the time."
+    },
+    "physics": {
+      "title": "What’s real and what isn’t",
+      "follows": "The two neutron stars close in by [the equation Peters published in 1964](https://doi.org/10.1103/PhysRev.136.B1224) for how a pair loses energy to gravitational waves, about 2,400 times slower than they really would. The light near the black hole bends the way general relativity says it does around a hole that isn’t spinning. The bright disk’s inner edge is the last place where a [stable orbit](https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit) is possible.",
+      "eye": "Other parts I drew by eye: the colors of the stars, the lumps in the explosion and the shape of the galaxy.",
+      "time": "Time is squeezed the most. A kilonova glows for days, and a black hole takes hundreds of millions of years to grow this large. Here, each takes a few seconds."
+    },
+    "planet": {
+      "title": "Miller’s Planet",
+      "size": "The planet is drawn to scale. The film gives it 1.3 times the Earth’s gravity and puts it beside a hole as heavy as 100 million Suns. If it’s as dense as the Earth, the black hole is about 31,000 times wider than the planet. From far enough away to see all of the hole’s disk, the planet is a speck, so the view has to go down almost to its surface.",
+      "orbit": "It circles about as close as anything can without falling in, as it does in the film. The view goes round with it, so the planet seems to stay still while the stars drift past behind the hole.",
+      "film": "One thing is different. For an hour to last seven years, the film’s hole has to spin almost as fast as a hole can. Mine spins at the speed the merger left it with, which is slower, so time on this planet would hardly slow down by comparison. The team behind the film wrote [a paper on how they drew their black hole](https://arxiv.org/abs/1502.03808)."
+    }
+  },
+  "black_hole": "A black hole is born",
+  "black_hole_description": "Together the two stars are too heavy to hold themselves up, so they collapse into a hole of a little under three Suns. Nothing that crosses its edge, the horizon, comes back out, not even light.",
+  "chapters": "Chapters",
+  "description": "A story told in particles: two neutron stars collide, the black hole they leave grows into Gargantua from the film Interstellar, and it ends above Miller’s Planet.",
+  "experiment": "Gargantua",
+  "gamma_rays": "Gamma-ray bursts",
+  "gamma_rays_description": "The brightest explosions known. When neutron stars merge, two jets can leave along the poles at almost the speed of light, and the burst is usually over within two seconds.",
+  "gargantua": "Gargantua",
+  "gargantua_description": "A supermassive black hole from the film Interstellar, 100 million times as heavy as the Sun. Holes this size sit in the middle of most large galaxies. Hot gas and dust circle it, and its gravity bends the light from the far side up over the top.",
+  "kilonova": "A kilonova",
+  "kilonova_description": "As the two stars meet they throw out a few hundredths of a Sun, at up to a third of the speed of light. Gold, platinum and other heavy elements form in it, and as they decay it glows for days, blue at first and then red.",
+  "neutron_stars": "Dance of neutron stars",
+  "neutron_stars_description": "A neutron star is what’s left when a massive star collapses: at least as heavy as the Sun, in a ball about 20 kilometers across. When two of them circle each other, gravitational waves carry their energy away, so they get closer and faster until they meet.",
+  "planet": "Miller’s Planet",
+  "planet_description": "A fictional blanet, a planet that orbits a black hole, from the film Interstellar. One hour on its surface is seven years on Earth.",
+  "session_cookies": "Allow cookies for this site, then try again.",
+  "session_ended": "You were signed out",
+  "session_failed": "Could not start a session",
+  "session_guest": "Your session ended, so you’re browsing as a guest. Sign in again to use your account.",
+  "start": "Start",
+  "summary": "Gargantua turns the words on the page into grains and lets two neutron stars take them apart. Scroll, and the stars circle each other, close in and merge into a black hole, following the published equation for how a pair loses energy to gravitational waves, about 2,400 times slower than real. The waves they send out sway the grains, light bends around them, and the side of the disk moving toward you looks brighter. Keep scrolling, and the view goes down to Miller’s Planet from the film Interstellar, which orbits the black hole Gargantua. Scroll back up, and it all runs in reverse until the grains are words again.",
+  "supermassive": "A supermassive black hole is born",
+  "supermassive_description": "In the middle of a galaxy, gas falls in for hundreds of millions of years, and a hole grows from a few Suns to millions or billions. Some of the gas is thrown out again as two jets, longer than the galaxy is wide. How the first of these holes began is still an open question.",
+  "title_how_it_was_made": "How it was made"
+}

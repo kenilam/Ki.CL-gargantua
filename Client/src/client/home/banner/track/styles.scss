@@ -1,0 +1,19 @@
+.kicl--gargantua__track {
+  block-size: 1502dvb;
+
+  // With less motion there are only two pictures, which need less room.
+  @media (prefers-reduced-motion: reduce) {
+    block-size: 250dvb;
+  }
+
+  @media print {
+    block-size: auto;
+  }
+
+  &__stage {
+    // Keeps the frame's margins inside, so they stay in view with it.
+    display: flow-root;
+    inset-block-start: 0;
+    position: sticky;
+  }
+}

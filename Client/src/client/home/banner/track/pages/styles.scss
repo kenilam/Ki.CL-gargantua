@@ -1,0 +1,10 @@
+.kicl--gargantua__track__pages {
+  // The whole of it takes the mouse, or between the dots the view would turn with it. The component lets the mouse
+  // through with a utility, which no style of a view's can override, so this changes what the utility reads.
+  --kicl-pointer-events-none: auto;
+
+  // On a narrow page the words reach the middle, so the dots sit higher.
+  @media (width < 736px) {
+    translate: 0 -16dvb;
+  }
+}
