@@ -17,6 +17,9 @@ import { toTarget } from './to-target';
 const MOST = 900_000;
 const MOST_RATIO = 2;
 
+/** A preview is a backdrop among others, so it's drawn with fewer. */
+const PREVIEW_RATIO = 1;
+
 /** Grains to a canvas pixel, so a small page isn't filled in. */
 const DENSITY = 0.3;
 
@@ -49,11 +52,14 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
   const { settled, still, track } = useFieldContext();
   const field = useRef<Field | null>(null);
   const [chapter, setChapter] = useState(NONE);
-  const latest = useRef({ onLoose });
+  const latest = useRef({ onLoose, still });
 
-  latest.current = { onLoose };
+  latest.current = { onLoose, still };
 
-  const pointer = usePointer(canvas?.parentElement ?? null);
+  /* The page that shows the preview may keep the mouse from it, so a preview follows it anywhere in the window. */
+  const pointer = usePointer(
+    settled ? window : (canvas?.parentElement ?? null)
+  );
 
   useEffect(() => {
     const renderer = canvas ? createRenderer(canvas, MOST) : null;
@@ -62,7 +68,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
       return;
     }
 
-    const reduced = still || window.matchMedia(REDUCED_MOTION).matches;
+    const reduced = window.matchMedia(REDUCED_MOTION).matches;
     const timeline = createTimeline({ settled, still: reduced });
     const pace = createPace(MOST);
     let frame = 0;
@@ -73,7 +79,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
     let ready = false;
     let shown = true;
     let resting = true;
-    /** Whether a picture that never moves has been drawn. */
+    /** Whether the picture to hold has been drawn. */
     let drawn = false;
     /** Whether the grains' places in the words, and in a chapter's, can change without showing. */
     let settles = { chapter: true, words: true };
@@ -88,7 +94,9 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
 
       last = now;
 
-      if (!ready || !shown || !size.width || (drawn && settled && reduced)) {
+      const holds = drawn && settled && (reduced || latest.current.still);
+
+      if (!ready || !shown || !size.width || holds) {
         return;
       }
 
@@ -160,7 +168,10 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
         drawn = false;
         renderer.resize({
           ...next,
-          ratio: Math.min(window.devicePixelRatio, MOST_RATIO),
+          ratio: Math.min(
+            window.devicePixelRatio,
+            settled ? PREVIEW_RATIO : MOST_RATIO
+          ),
         });
       },
       write: (write, next = NONE) => {
@@ -190,7 +201,7 @@ const useField = ({ canvas, height, onLoose, width }: Props) => {
       watching.disconnect();
       window.cancelAnimationFrame(frame);
     };
-  }, [canvas, pointer, settled, still, track]);
+  }, [canvas, pointer, settled, track]);
 
   useEffect(() => {
     if (width && height) {
