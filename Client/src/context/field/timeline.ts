@@ -212,7 +212,7 @@ const createTimeline = ({
         { at: clock, reached },
       ];
 
-      const eased = still || settled ? 0 : 1 - Math.exp(-delta * EASES);
+      const eased = still ? 0 : 1 - Math.exp(-delta * EASES);
 
       lean = {
         x: lean.x + (pointer.x - lean.x) * eased,

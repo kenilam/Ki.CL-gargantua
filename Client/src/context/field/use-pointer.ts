@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Where the mouse last was over `field`, from -1 to 1 across the window and down it. It keeps its last place when the
- * mouse goes off the field or onto the dots. A finger is left out, since it scrolls the page.
+ * Where the mouse last was over `over`, from -1 to 1 across the window and down it. It keeps its last place when the
+ * mouse goes off it or onto the dots. A finger is left out, since it scrolls the page.
  */
-const usePointer = (field: HTMLElement | null) => {
+const usePointer = (over: HTMLElement | Window | null) => {
   const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    const move = ({ clientX, clientY, pointerType }: PointerEvent) => {
+    const move = (event: Event) => {
+      const { clientX, clientY, pointerType } = event as PointerEvent;
+
       if (pointerType === 'touch') {
         return;
       }
@@ -19,12 +21,12 @@ const usePointer = (field: HTMLElement | null) => {
       };
     };
 
-    field?.addEventListener('pointermove', move, { passive: true });
+    over?.addEventListener('pointermove', move, { passive: true });
 
     return () => {
-      field?.removeEventListener('pointermove', move);
+      over?.removeEventListener('pointermove', move);
     };
-  }, [field]);
+  }, [over]);
 
   return pointer;
 };

@@ -9,7 +9,7 @@ import React, {
 type Props = {
   /** Starts at the end of the story and stays there, for a preview. */
   settled?: boolean;
-  /** Draws one picture and holds it. */
+  /** Holds the picture it has, or the first one it draws. */
   still?: boolean;
 };
 

@@ -1,7 +1,7 @@
 .kicl--gargantua__track {
-  // The picture stays put, so the seven chapters can be less than a screen apart: a light scroll then gets past half
+  // The picture stays put, so the seven chapters can be half a screen apart: a light scroll then gets past half
   // way, and the page goes on to the next one instead of back.
-  block-size: calc(100dvb + 7 * 60dvb);
+  block-size: calc(100dvb + 7 * 50dvb);
 
   // With less motion there are only two pictures, which need less room.
   @media (prefers-reduced-motion: reduce) {
