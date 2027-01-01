@@ -32,7 +32,8 @@ const Article: React.FunctionComponent = () => {
           'kicl-inline-size-columns-12',
           'kicl-margin-inline-auto',
           'kicl-padding-block-frame',
-          'kicl-padding-inline-frame'
+          'kicl-padding-inline-frame',
+          'kicl-scroll-snap-align-start'
         )}
         id={ARTICLE_ID}
       >
