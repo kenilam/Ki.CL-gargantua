@@ -6,9 +6,6 @@ import classNames from 'classnames';
 // Context
 import { STOPS } from 'gargantua/context';
 
-// Hooks
-import { useRested } from './use-rested';
-
 // Styles
 import './styles.scss';
 
@@ -25,20 +22,23 @@ const CLASS_NAME = `${TRACK}__stop`;
  * page. These mark them, as snap points and as what the dots link to.
  */
 const Stops: React.FunctionComponent = () => {
-  const rested = useRested();
-
-  return [{ id: START, share: 0 }, ...STOPS].map(({ id, share }) => {
+  return [START, ...STOPS].map((id, index) => {
     return (
       <div
         className={classNames(
           CLASS_NAME,
           'kicl-pointer-events-none',
           'kicl-position-absolute',
-          { 'kicl-scroll-snap-align-start': id !== rested }
+          'kicl-scroll-snap-align-start',
+          'kicl-scroll-snap-page'
         )}
         id={id}
         key={id}
-        style={{ [`--${CLASS_NAME}--share`]: share } as never}
+        style={
+          {
+            [`--${CLASS_NAME}--share`]: index / STOPS.length,
+          } as never
+        }
       />
     );
   });

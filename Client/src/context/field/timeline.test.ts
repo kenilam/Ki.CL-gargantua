@@ -3,9 +3,11 @@ import { test } from 'node:test';
 
 import * as orbit from 'gargantua/orbit';
 
-import { LASTS, createTimeline } from './timeline';
+import { createTimeline } from './timeline';
+import { RESTS } from './to-target';
 
 const FRAME = 1 / 60;
+const LASTS = RESTS.at(-1)!;
 const SIZE = { height: 800, width: 1200 };
 
 const toPlayer = () => {
@@ -35,7 +37,7 @@ test('catches up with a long scroll without skipping the merger', () => {
   });
 
   assert.equal(moments.at(-1)?.reached, LASTS);
-  assert.ok(Math.max(...steps) <= 5 * FRAME + 1e-9);
+  assert.ok(Math.max(...steps) <= 14 * FRAME + 1e-9);
   assert.ok(Math.min(...steps) >= 0);
 });
 

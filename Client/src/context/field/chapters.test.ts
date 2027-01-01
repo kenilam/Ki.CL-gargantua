@@ -46,11 +46,19 @@ test('takes one chapter away before the next one comes', () => {
   assert.equal(moments[turns].told, 0);
 });
 
-test('has no words between chapters', () => {
+test('keeps the words until the next chapter begins', () => {
   const read = toReader();
 
-  read(CHAPTERS[0].from, 3);
-  assert.equal(read(CHAPTERS[0].to, 2).at(-1)?.chapter, NONE);
+  CHAPTERS.slice(1).forEach(({ from }, chapter) => {
+    const last = read(from - 0.01, 3).at(-1)!;
+
+    assert.equal(last.chapter, chapter);
+    assert.equal(last.solid, 1);
+  });
+});
+
+test('has no words before the first chapter', () => {
+  assert.equal(toReader()(CHAPTERS[0].from - 0.1, 2).at(-1)?.chapter, NONE);
 });
 
 test('waits for the words before the grains leave', () => {

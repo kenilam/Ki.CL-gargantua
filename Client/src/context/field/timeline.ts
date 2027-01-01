@@ -22,10 +22,10 @@ const EASES = 2.5;
 const OPENS = { x: 0.54, y: 0.4 };
 
 /**
- * How the story catches up with the scroll: how much of the gap it closes in a second, the most seconds of it that pass
- * in one, and how quickly it changes speed.
+ * How the story catches up with the scroll: how much of the gap it closes in a second, and how quickly it changes speed.
+ * `on` and `back` are the seconds of it that pass in one, which grow with the gap by `far`, up to `most`.
  */
-const CATCH_UP = { most: 5, share: 2.5, turns: 9 };
+const CATCH_UP = { back: 6, far: 0.6, most: 14, on: 2.5, share: 2.5, turns: 9 };
 
 /** Close enough to the scroll to stand still, in seconds. */
 const THERE = 0.01;
@@ -52,9 +52,6 @@ const PART = { after: 0.35, lasts: 1.5 };
 
 /** Seconds before the holes show, and how long they grow on what they gather. */
 const FORM = { after: 0.5, lasts: 2.6 };
-
-/** Seconds from the words to the end, a moment after the view has come to rest. */
-const LASTS = camera.RESTS + 1;
 
 type Point = { x: number; y: number };
 
@@ -125,10 +122,14 @@ const createTimeline = ({
 
   const play = (target: number, delta: number) => {
     const gap = target - reached;
-    const wanted = Math.min(
+    const most = Math.min(
       CATCH_UP.most,
-      Math.max(-CATCH_UP.most, gap * CATCH_UP.share)
+      Math.max(
+        gap > 0 ? CATCH_UP.on : CATCH_UP.back,
+        Math.abs(gap) * CATCH_UP.far
+      )
     );
+    const wanted = Math.min(most, Math.max(-most, gap * CATCH_UP.share));
 
     pace += (wanted - pace) * (1 - Math.exp(-delta * CATCH_UP.turns));
 
@@ -299,5 +300,5 @@ const createTimeline = ({
   };
 };
 
-export { LASTS, SETTLED, createTimeline };
+export { SETTLED, createTimeline };
 export type { Point };

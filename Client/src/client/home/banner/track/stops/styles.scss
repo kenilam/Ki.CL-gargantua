@@ -1,14 +1,8 @@
-// Only near a stop does the scroll go to it, so the story can be played by hand in between.
-@media (prefers-reduced-motion: no-preference) {
-  :root:has(.kicl--gargantua__track__stop) {
-    scroll-padding-block-start: 0;
-    scroll-snap-type: block proximity;
-  }
-}
-
 .kicl--gargantua__track__stop {
   block-size: 100dvb;
   inset-block-start: calc(
     (100% - 100dvb) * var(--kicl--gargantua__track__stop--share)
   );
+  // A hard flick still goes one chapter at a time.
+  scroll-snap-stop: always;
 }

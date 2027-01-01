@@ -37,7 +37,7 @@ const Pages: React.FunctionComponent = () => {
       current={current}
       pages={[
         { id: START, label: t(START) },
-        ...STOPS.map(({ id }) => {
+        ...STOPS.map((id) => {
           return { id, label: t(id) };
         }),
       ]}
