@@ -29,15 +29,13 @@ const usePaint = ({
     }
 
     const paint = () => {
-      const box = canvas.getBoundingClientRect();
-
       /*
        * The browser scales the picture by the canvas's own size, which follows the page's a moment later. Until it has,
        * the words would come out too small or too tall. This runs again once it has.
        */
       if (
-        Math.abs(box.height - height) > 1 ||
-        Math.abs(box.width - width) > 1
+        Math.abs(canvas.offsetHeight - height) > 1 ||
+        Math.abs(canvas.offsetWidth - width) > 1
       ) {
         return;
       }
